@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "a62b2afbe0c2cb1d",
+    "type": "split",
+    "children": [
+      {
+        "id": "e10683ccafa71e75",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "60712ae7b016a6d6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "00 - Dashboard/ShiftSync Home.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ShiftSync Home"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "1ef9cdc141ad424b",
+    "type": "split",
+    "children": [
+      {
+        "id": "0c416203602bb883",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "53814b8b26bf3789",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "afe0bd08f07e08e6",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "a54bd3548a475237",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "9650286b2a61f8c1",
+    "type": "split",
+    "children": [
+      {
+        "id": "1ad347be895e2d33",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "65515e0d00ade230",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "00 - Dashboard/ShiftSync Home.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "56ece150cffd65b3",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "00 - Dashboard/ShiftSync Home.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "e5c7fab8f8fed099",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "f41ab71681695f94",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "500c12760f849389",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "00 - Dashboard/ShiftSync Home.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "60712ae7b016a6d6",
+  "lastOpenFiles": [
+    "04 - Business Rules/Workplace Privacy.md",
+    "Welcome.md",
+    "07 - Planning/Product Roadmap.md",
+    "07 - Planning",
+    "06 - Open Questions/Open Questions.md",
+    "06 - Open Questions",
+    "05 - Decisions/Decision Register.md",
+    "05 - Decisions",
+    "04 - Business Rules/Philippine Statutory Deductions.md",
+    "04 - Business Rules/Payroll Rules.md",
+    "04 - Business Rules",
+    "03 - Architecture/Technology Stack.md",
+    "03 - Architecture/System Architecture.md",
+    "03 - Architecture/Security and Privacy.md",
+    "03 - Architecture",
+    "02 - Features/Station Management.md",
+    "02 - Features/Workplace and Membership.md",
+    "02 - Features/Payslips.md",
+    "02 - Features/Shift Management.md",
+    "02 - Features/Payroll.md",
+    "02 - Features/Calendar.md",
+    "02 - Features/Offline and Synchronization.md",
+    "02 - Features/Attendance.md",
+    "02 - Features/Announcements.md",
+    "02 - Features",
+    "01 - Product/Product Overview.md",
+    "01 - Product",
+    "00 - Dashboard/ShiftSync Home.md",
+    "00 - Dashboard",
+    "README.md"
+  ]
+}
