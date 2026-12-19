@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Modal, StyleSheet, Switch, Text, View } from 'react-native';
+import { Modal, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { formatHours, formatTime12, isOvernight, shiftDurationMinutes } from '@/core/time';
 import { getDb } from '@/db/client';
@@ -27,6 +27,7 @@ import {
   Screen,
   TimeField,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { SHIFT_COLORS, useAppTheme } from '@/ui/theme';
 
@@ -93,7 +94,7 @@ export default function TemplatesScreen() {
     };
     const err = validateTemplate(payload);
     if (err) {
-      Alert.alert('Validation Error', err);
+      showAlert('Validation Error', err);
       return;
     }
     const db = await getDb();

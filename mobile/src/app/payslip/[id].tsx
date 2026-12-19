@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { holidayPayLabel } from '@/core/duty';
 import { centavosToInput, formatPeso, parsePesoInput } from '@/core/money';
@@ -26,6 +26,7 @@ import {
   SectionHeader,
   SegmentedControl,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { useAppTheme } from '@/ui/theme';
 
@@ -69,7 +70,7 @@ export default function PayslipDetailScreen() {
     if (actualInput.trim() !== '') {
       actual = parsePesoInput(actualInput);
       if (actual === null || actual < 0) {
-        Alert.alert('Invalid Amount', 'Enter a valid peso amount or leave blank.');
+        showAlert('Invalid Amount', 'Enter a valid peso amount or leave blank.');
         return;
       }
     }
@@ -79,7 +80,7 @@ export default function PayslipDetailScreen() {
       await updatePayslipReconciliation(db, profile.id, record.id, actual, notesInput);
       bumpData();
       await load();
-      Alert.alert('Saved', 'Actual salary received saved.');
+      showAlert('Saved', 'Actual salary received saved.');
     } finally {
       setSaving(false);
     }
@@ -100,7 +101,7 @@ export default function PayslipDetailScreen() {
         await printPayslip(html);
       }
     } catch (e) {
-      Alert.alert('Export Error', (e as Error).message);
+      showAlert('Export Error', (e as Error).message);
     }
   };
 

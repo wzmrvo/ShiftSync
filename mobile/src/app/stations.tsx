@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Modal, StyleSheet, Text, View } from 'react-native';
+import { Modal, StyleSheet, Text, View } from 'react-native';
 
 import { formatDate } from '@/core/time';
 import { getDb } from '@/db/client';
@@ -28,6 +28,7 @@ import {
   SectionHeader,
   SegmentedControl,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { useAppTheme } from '@/ui/theme';
 
@@ -90,7 +91,7 @@ export default function StationsScreen() {
   const handleSave = async () => {
     if (!profile) return;
     if (!name.trim()) {
-      Alert.alert('Check Name', 'Station name is required.');
+      showAlert('Check Name', 'Station name is required.');
       return;
     }
     try {
@@ -103,7 +104,7 @@ export default function StationsScreen() {
       setModalOpen(false);
       bumpData();
     } catch (e) {
-      Alert.alert('Error', (e as Error).message);
+      showAlert('Error', (e as Error).message);
     }
   };
 

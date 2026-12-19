@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Modal, StyleSheet, Text, View } from 'react-native';
+import { Modal, StyleSheet, Text, View } from 'react-native';
 
 import { getDb } from '@/db/client';
 import {
@@ -21,6 +21,7 @@ import {
   PinPadModal,
   Screen,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { PROFILE_COLORS, useAppTheme } from '@/ui/theme';
 
@@ -66,7 +67,7 @@ export default function ProfilesScreen() {
     const payload = { name, employeeNo, company, branch, position, color };
     const err = validateProfile(payload);
     if (err) {
-      Alert.alert('Validation Error', err);
+      showAlert('Validation Error', err);
       return;
     }
     const db = await getDb();
@@ -85,7 +86,7 @@ export default function ProfilesScreen() {
     if (!activeProfile) return;
     const err = validatePinFormat(pin);
     if (err) {
-      Alert.alert('Invalid PIN', err);
+      showAlert('Invalid PIN', err);
       return;
     }
     const salt = generateSaltHex();
@@ -94,7 +95,7 @@ export default function ProfilesScreen() {
     await setProfilePin(db, activeProfile.id, hash, salt);
     setPinModalOpen(false);
     await refreshMeta();
-    Alert.alert('PIN Saved', 'This local profile is now protected with a PIN.');
+    showAlert('PIN Saved', 'This local profile is now protected with a PIN.');
   };
 
   const handleRemovePin = () => {
@@ -108,7 +109,7 @@ export default function ProfilesScreen() {
 
   const handleDelete = (p: Profile) => {
     if (profiles.length <= 1) {
-      Alert.alert('Cannot Delete', 'You must keep at least one local profile.');
+      showAlert('Cannot Delete', 'You must keep at least one local profile.');
       return;
     }
     confirmAction(

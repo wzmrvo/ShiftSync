@@ -412,7 +412,6 @@ export function TimeField({
 }) {
   const { mode, colors } = useAppTheme();
   const [open, setOpen] = useState(false);
-  const [webText, setWebText] = useState(formatTime(minutes));
 
   const pickerDate = new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60, 0, 0);
 
@@ -425,19 +424,36 @@ export function TimeField({
 
   if (Platform.OS === 'web') {
     return (
-      <Input
-        label={`${label} (HH:mm)`}
-        value={webText}
-        onChangeText={(txt) => {
-          setWebText(txt);
-          try {
-            onChange(parseTime(txt));
-          } catch {
-            // allow typing until valid
-          }
-        }}
-        placeholder="06:00"
-      />
+      <View style={styles.inputGroup}>
+        <Text style={[styles.inputLabel, { color: colors.textMuted }]}>{label}</Text>
+        {React.createElement('input', {
+          type: 'time',
+          value: formatTime(minutes),
+          onChange: (e: { target?: { value?: string } }) => {
+            const val = e?.target?.value;
+            if (!val) return;
+            try {
+              onChange(parseTime(val));
+            } catch {
+              // ignore incomplete value
+            }
+          },
+          style: {
+            backgroundColor: colors.surfaceAlt,
+            border: `1px solid ${colors.border}`,
+            borderRadius: 10,
+            color: colors.text,
+            colorScheme: mode,
+            fontSize: 15,
+            padding: '10px 12px',
+            width: '100%',
+            boxSizing: 'border-box',
+            minHeight: 44,
+            fontFamily: 'inherit',
+            outline: 'none',
+          },
+        })}
+      </View>
     );
   }
 
@@ -502,7 +518,6 @@ export function DateField({
 }) {
   const { mode, colors } = useAppTheme();
   const [open, setOpen] = useState(false);
-  const [webText, setWebText] = useState(date);
 
   const [y, m, d] = isValidDate(date) ? date.split('-').map(Number) : [2026, 12, 18];
   const pickerDate = new Date(y, m - 1, d, 12, 0, 0, 0);
@@ -519,15 +534,31 @@ export function DateField({
 
   if (Platform.OS === 'web') {
     return (
-      <Input
-        label={`${label} (YYYY-MM-DD)`}
-        value={webText}
-        onChangeText={(txt) => {
-          setWebText(txt);
-          if (isValidDate(txt)) onChange(txt);
-        }}
-        placeholder="2026-12-18"
-      />
+      <View style={styles.inputGroup}>
+        <Text style={[styles.inputLabel, { color: colors.textMuted }]}>{label}</Text>
+        {React.createElement('input', {
+          type: 'date',
+          value: isValidDate(date) ? date : '',
+          onChange: (e: { target?: { value?: string } }) => {
+            const val = e?.target?.value;
+            if (val && isValidDate(val)) onChange(val);
+          },
+          style: {
+            backgroundColor: colors.surfaceAlt,
+            border: `1px solid ${colors.border}`,
+            borderRadius: 10,
+            color: colors.text,
+            colorScheme: mode,
+            fontSize: 15,
+            padding: '10px 12px',
+            width: '100%',
+            boxSizing: 'border-box',
+            minHeight: 44,
+            fontFamily: 'inherit',
+            outline: 'none',
+          },
+        })}
+      </View>
     );
   }
 
@@ -607,6 +638,16 @@ export function ColorPicker({
       })}
     </View>
   );
+}
+
+export function showAlert(title: string, message?: string): void {
+  if (Platform.OS === 'web') {
+    if (typeof window !== 'undefined') {
+      window.alert(message ? `${title}\n\n${message}` : title);
+    }
+    return;
+  }
+  Alert.alert(title, message);
 }
 
 export function confirmAction(

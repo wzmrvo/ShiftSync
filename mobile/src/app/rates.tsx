@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Modal, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { centavosToInput, formatPeso, parsePesoInput } from '@/core/money';
 import {
@@ -39,6 +39,7 @@ import {
   SectionHeader,
   SegmentedControl,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { useAppTheme } from '@/ui/theme';
 
@@ -124,7 +125,7 @@ export default function RatesScreen() {
     const ot = parsePesoInput(otInput);
     const nd = parsePesoInput(ndInput || '0');
     if (reg === null || reg < 0 || ot === null || ot < 0 || nd === null || nd < 0) {
-      Alert.alert('Invalid Rate', 'Enter valid non-negative peso hourly rates.');
+      showAlert('Invalid Rate', 'Enter valid non-negative peso hourly rates.');
       return;
     }
     try {
@@ -138,7 +139,7 @@ export default function RatesScreen() {
       setRateModal(false);
       bumpData();
     } catch (e) {
-      Alert.alert('Error', (e as Error).message);
+      showAlert('Error', (e as Error).message);
     }
   };
 
@@ -169,7 +170,7 @@ export default function RatesScreen() {
     if (!profile) return;
     const basis = parsePesoInput(basisInput);
     if (basis === null || basis < 0) {
-      Alert.alert('Invalid Basis', 'Enter a valid monthly salary basis in pesos.');
+      showAlert('Invalid Basis', 'Enter a valid monthly salary basis in pesos.');
       return;
     }
     try {
@@ -187,7 +188,7 @@ export default function RatesScreen() {
       setStatModal(false);
       bumpData();
     } catch (e) {
-      Alert.alert('Error', (e as Error).message);
+      showAlert('Error', (e as Error).message);
     }
   };
 

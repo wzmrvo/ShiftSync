@@ -1,5 +1,6 @@
 import * as Crypto from 'expo-crypto';
 import * as SQLite from 'expo-sqlite';
+import { Platform } from 'react-native';
 
 import { seedBundledHolidays } from '@/services/holidays';
 import { createProfile, getMeta, listProfiles, setMeta } from './repos/profiles';
@@ -57,14 +58,25 @@ class ExpoSqliteDb implements Db {
 
     await prev;
     try {
-      await this.raw.withExclusiveTransactionAsync(async (txn) => {
-        this.activeTxn = txn;
-        try {
-          await fn();
-        } finally {
-          this.activeTxn = null;
-        }
-      });
+      if (Platform.OS === 'web') {
+        await this.raw.withTransactionAsync(async () => {
+          this.activeTxn = this.raw;
+          try {
+            await fn();
+          } finally {
+            this.activeTxn = null;
+          }
+        });
+      } else {
+        await this.raw.withExclusiveTransactionAsync(async (txn) => {
+          this.activeTxn = txn;
+          try {
+            await fn();
+          } finally {
+            this.activeTxn = null;
+          }
+        });
+      }
     } finally {
       release();
     }

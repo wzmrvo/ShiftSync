@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { getDb } from '@/db/client';
 import { countHolidays, getLastHolidaySync } from '@/db/repos/holidays';
@@ -22,6 +22,7 @@ import {
   SectionHeader,
   SegmentedControl,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { useAppTheme } from '@/ui/theme';
 
@@ -79,7 +80,7 @@ export default function SettingsScreen() {
     setBusySync(true);
     try {
       const res = await refreshHolidays();
-      Alert.alert(
+      showAlert(
         res.ok ? 'Holidays Updated' : 'Offline Notice',
         res.ok
           ? `Updated ${res.syncedCount} Philippine holidays for ${res.years.join(' & ')}.`
@@ -96,7 +97,7 @@ export default function SettingsScreen() {
       const db = await getDb();
       await exportBackupFile(db, scope);
     } catch (e) {
-      Alert.alert('Backup Error', (e as Error).message);
+      showAlert('Backup Error', (e as Error).message);
     } finally {
       setBusyBackup(false);
     }
@@ -123,12 +124,12 @@ export default function SettingsScreen() {
           );
           await refreshMeta();
           if (profile) void rescheduleReminders(db, profile.id);
-          Alert.alert('Restored', `Restored ${res.profilesRestored} profile(s).`);
+          showAlert('Restored', `Restored ${res.profilesRestored} profile(s).`);
         },
         'Restore',
       );
     } catch (e) {
-      Alert.alert('Restore Failed', (e as Error).message);
+      showAlert('Restore Failed', (e as Error).message);
     } finally {
       setBusyBackup(false);
     }
@@ -151,7 +152,7 @@ export default function SettingsScreen() {
         });
         await deleteProfile(db, profile.id);
         await switchProfile(fresh.id);
-        Alert.alert('Cleared', 'Your profile data has been reset.');
+        showAlert('Cleared', 'Your profile data has been reset.');
       },
       'Clear Data',
     );
@@ -227,25 +228,33 @@ export default function SettingsScreen() {
       {/* Reminders */}
       <SectionHeader title="Reminders" />
       <Card>
-        <Text style={[styles.muted, { color: colors.textMuted }]}>Remind me before a shift</Text>
-        <View style={styles.chipRow}>
-          {REMINDER_OPTIONS.map((opt) => (
-            <Chip
-              key={String(opt.value)}
-              label={opt.label}
-              selected={settings?.shiftReminderMinutes === opt.value}
-              onPress={() => void handleNotificationToggle({ shiftReminderMinutes: opt.value })}
-            />
-          ))}
-        </View>
-        <Divider />
-        <View style={styles.rowBetween}>
-          <Text style={[styles.rowLabel, { color: colors.text }]}>Payday Reminders (19th & 4th)</Text>
-          <Switch
-            value={settings?.paydayReminders ?? true}
-            onValueChange={(v) => void handleNotificationToggle({ paydayReminders: v })}
-          />
-        </View>
+        {Platform.OS === 'web' ? (
+          <Text style={[styles.muted, { color: colors.textMuted }]}>
+            Shift & payday reminders are available in the Android app.
+          </Text>
+        ) : (
+          <>
+            <Text style={[styles.muted, { color: colors.textMuted }]}>Remind me before a shift</Text>
+            <View style={styles.chipRow}>
+              {REMINDER_OPTIONS.map((opt) => (
+                <Chip
+                  key={String(opt.value)}
+                  label={opt.label}
+                  selected={settings?.shiftReminderMinutes === opt.value}
+                  onPress={() => void handleNotificationToggle({ shiftReminderMinutes: opt.value })}
+                />
+              ))}
+            </View>
+            <Divider />
+            <View style={styles.rowBetween}>
+              <Text style={[styles.rowLabel, { color: colors.text }]}>Payday Reminders (19th & 4th)</Text>
+              <Switch
+                value={settings?.paydayReminders ?? true}
+                onValueChange={(v) => void handleNotificationToggle({ paydayReminders: v })}
+              />
+            </View>
+          </>
+        )}
       </Card>
 
       {/* Philippine Holidays */}

@@ -1,0 +1,25 @@
+{
+  "name": "ShiftSync",
+  "short_name": "ShiftSync",
+  "description": "Offline-first shift schedule, station tracker, holiday pay, and salary estimator.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141412",
+  "theme_color": "#141412",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

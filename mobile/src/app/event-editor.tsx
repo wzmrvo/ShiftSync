@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { todayLocal } from '@/core/time';
 import { getDb } from '@/db/client';
@@ -12,7 +12,7 @@ import {
   validateEvent,
 } from '@/db/repos/events';
 import { useAppStore } from '@/store/useAppStore';
-import { Button, Card, ColorPicker, DateField, Input, Screen, confirmAction } from '@/ui/components';
+import { Button, Card, ColorPicker, DateField, Input, Screen, confirmAction, showAlert } from '@/ui/components';
 import { SHIFT_COLORS, useAppTheme } from '@/ui/theme';
 
 export default function EventEditorScreen() {
@@ -53,7 +53,7 @@ export default function EventEditorScreen() {
     const payload = { date: evDate, title, notes, color };
     const err = validateEvent(payload);
     if (err) {
-      Alert.alert('Validation Error', err);
+      showAlert('Validation Error', err);
       return;
     }
     setSaving(true);
@@ -67,7 +67,7 @@ export default function EventEditorScreen() {
       bumpData();
       router.back();
     } catch (e) {
-      Alert.alert('Save Failed', (e as Error).message);
+      showAlert('Save Failed', (e as Error).message);
     } finally {
       setSaving(false);
     }

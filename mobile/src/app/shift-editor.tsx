@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import {
   defaultHolidayPayFor,
@@ -49,6 +49,7 @@ import {
   SegmentedControl,
   TimeField,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { SHIFT_COLORS, useAppTheme } from '@/ui/theme';
 
@@ -206,7 +207,7 @@ export default function ShiftEditorScreen() {
     if (customOtMode) {
       const hrs = Number(customOtHours.trim() || '0');
       if (!Number.isFinite(hrs) || hrs < 0 || hrs > 12) {
-        Alert.alert('Invalid Overtime', 'Enter overtime hours between 0 and 12.');
+        showAlert('Invalid Overtime', 'Enter overtime hours between 0 and 12.');
         return;
       }
       finalOt = Math.round(hrs * 60);
@@ -226,7 +227,7 @@ export default function ShiftEditorScreen() {
     };
     const err = validateShift(payload);
     if (err) {
-      Alert.alert('Check Details', err);
+      showAlert('Check Details', err);
       return;
     }
 
@@ -244,7 +245,7 @@ export default function ShiftEditorScreen() {
       bumpData();
       router.back();
     } catch (e) {
-      Alert.alert('Save Failed', (e as Error).message);
+      showAlert('Save Failed', (e as Error).message);
     } finally {
       setSaving(false);
     }

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Alert, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { nextPeriod, periodForDate, previousPeriod, type PayPeriod } from '@/core/cutoffs';
 import { holidayPayLabel } from '@/core/duty';
@@ -34,6 +34,7 @@ import {
   SectionHeader,
   SegmentedControl,
   confirmAction,
+  showAlert,
 } from '@/ui/components';
 import { useAppTheme } from '@/ui/theme';
 
@@ -154,7 +155,7 @@ export default function SalaryScreen() {
       setStatModal(false);
       bumpData();
     } catch (e) {
-      Alert.alert('Invalid Amount', (e as Error).message);
+      showAlert('Invalid Amount', (e as Error).message);
     }
   };
 
@@ -184,7 +185,7 @@ export default function SalaryScreen() {
         await printPayslip(html);
       }
     } catch (e) {
-      Alert.alert('Export Error', (e as Error).message);
+      showAlert('Export Error', (e as Error).message);
     }
   };
 
